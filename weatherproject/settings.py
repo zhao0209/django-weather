@@ -135,3 +135,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "weather",
 ]
+
+OPENWEATHER_API_KEY = "your_api_key_here"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
