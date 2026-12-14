@@ -18,11 +18,20 @@
     <tbody>
         {% for q in queries %}
         <tr>
+            <!-- 点击城市名触发重复搜索 -->
             <td><a href="{% url 'repeat-search' q.pk %}">{{ q.city.name }}</a></td>
             <td>{{ q.temperature }}</td>
             <td>{{ q.description }}</td>
+            <!-- date 过滤器格式化时间 -->
             <td>{{ q.timestamp|date:"Y-m-d H:i" }}</td>
-            <td><a href="{% url 'delete-query' q.pk %}" class="btn btn-sm btn-danger">Удалить</a></td>
+            <td>
+                <!-- 只有拥有删除权限的用户才显示“Удалить”按钮 -->
+                {% if perms.weather.delete_weatherquery %}
+                    <a href="{% url 'delete-query' q.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
         </tr>
         {% endfor %}
     </tbody>
