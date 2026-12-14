@@ -1,0 +1,28 @@
+{% extends "weather/base.html" %}
+{% block title %}Прогноз погоды{% endblock %}
+
+{% block content %}
+<h1>Прогноз погоды</h1>
+
+<form method="post" action="{% url 'index' %}" class="mb-3">
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="Введите город (например, Москва)" required>
+    <button type="submit" class="btn btn-primary">Найти</button>
+</form>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if weather_data %}
+    <div class="card" style="max-width: 400px;">
+        <div class="card-body">
+            <h3>{{ weather_data.city }}</h3>
+            <p>Температура: <b>{{ weather_data.temperature }} °C</b></p>
+            <p>Описание: {{ weather_data.description }}</p>
+            <p>Влажность: {{ weather_data.humidity }} %</p>
+            <p>Скорость ветра: {{ weather_data.wind_speed }} м/с</p>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

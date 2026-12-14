@@ -1,0 +1,33 @@
+{% extends "weather/base.html" %}
+{% block title %}История поиска{% endblock %}
+
+{% block content %}
+<h1>История запросов</h1>
+
+{% if queries %}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Город</th>
+            <th>Температура (°C)</th>
+            <th>Описание</th>
+            <th>Дата запроса</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for q in queries %}
+        <tr>
+            <td><a href="{% url 'repeat-search' q.pk %}">{{ q.city.name }}</a></td>
+            <td>{{ q.temperature }}</td>
+            <td>{{ q.description }}</td>
+            <td>{{ q.timestamp|date:"Y-m-d H:i" }}</td>
+            <td><a href="{% url 'delete-query' q.pk %}" class="btn btn-sm btn-danger">Удалить</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>История запросов пуста.</p>
+{% endif %}
+{% endblock %}
